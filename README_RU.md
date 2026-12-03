@@ -60,12 +60,14 @@ Qualcomm ath9k/ath10k/ath11k/ath12k, Realtek rtw88/rtw89 и др. тоже
 На точке доступа:
 
 ```bash
-cd /tmp && wget -O roamctl.tar.gz https://github.com/p0sixxx/openwrt-roaming-manager/archive/refs/heads/main.tar.gz
+workdir="$(mktemp -d /tmp/roamctl.XXXXXX)" &&
+  cd "$workdir" &&
+  wget -O roamctl.tar.gz "https://github.com/p0sixxx/openwrt-roaming-manager/archive/1c2d17689d11ce2c9d731c0d9b86ed714b1c4707.tar.gz" &&
+  tar -xzf roamctl.tar.gz &&
+  sh "openwrt-roaming-manager-1c2d17689d11ce2c9d731c0d9b86ed714b1c4707/install/install.sh"
 ```
 
-```bash
-tar -xzf roamctl.tar.gz && sh openwrt-roaming-manager-main/install/install.sh
-```
+Архив привязан к конкретному коммиту, чтобы установка всегда использовала одну и ту же версию. Актуальную версию основной ветки можно установить с рабочей станции (см. ниже).
 
 С рабочей станции:
 
