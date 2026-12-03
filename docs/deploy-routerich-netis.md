@@ -161,12 +161,14 @@ ssh root@192.168.73.3 'ping -c 2 downloads.openwrt.org'
 На Routerich (нужен интернет):
 
 ```bash
-cd /tmp && wget -O roamctl.tar.gz https://github.com/p0sixxx/openwrt-roaming-manager/archive/refs/heads/claude/bold-brown-u5ufeu.tar.gz
+workdir="$(mktemp -d /tmp/roamctl.XXXXXX)" &&
+  cd "$workdir" &&
+  wget -O roamctl.tar.gz "https://github.com/p0sixxx/openwrt-roaming-manager/archive/1c2d17689d11ce2c9d731c0d9b86ed714b1c4707.tar.gz" &&
+  tar -xzf roamctl.tar.gz &&
+  sh "openwrt-roaming-manager-1c2d17689d11ce2c9d731c0d9b86ed714b1c4707/install/install.sh"
 ```
 
-```bash
-tar -xzf roamctl.tar.gz && sh openwrt-roaming-manager-claude-bold-brown-u5ufeu/install/install.sh
-```
+Архив привязан к тому же коммиту, что и в [README](../README_RU.md#установка).
 
 Если `wget` не может скачать по HTTPS — скачайте архив на ПК и
 передайте так (из папки с распакованным архивом на ПК):
