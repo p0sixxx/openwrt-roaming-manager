@@ -77,12 +77,14 @@ hardware.
 On the access point (about 250 KB of flash, no extra packages):
 
 ```bash
-cd /tmp && wget -O roamctl.tar.gz https://github.com/p0sixxx/openwrt-roaming-manager/archive/refs/heads/main.tar.gz
+workdir="$(mktemp -d /tmp/roamctl.XXXXXX)" &&
+  cd "$workdir" &&
+  wget -O roamctl.tar.gz "https://github.com/p0sixxx/openwrt-roaming-manager/archive/1c2d17689d11ce2c9d731c0d9b86ed714b1c4707.tar.gz" &&
+  tar -xzf roamctl.tar.gz &&
+  sh "openwrt-roaming-manager-1c2d17689d11ce2c9d731c0d9b86ed714b1c4707/install/install.sh"
 ```
 
-```bash
-tar -xzf roamctl.tar.gz && sh openwrt-roaming-manager-main/install/install.sh
-```
+This archive is pinned to a specific commit for a repeatable install. To use the current default branch, clone the repository from a workstation (see below).
 
 From a release archive (recommended once released):
 
